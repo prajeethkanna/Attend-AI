@@ -16,7 +16,7 @@ def load_dlib_model():
     )
     
     face_rec = dlib.face_recognition_model_v1(
-        face_recognition_models.face_recognition_model_loaction()
+        face_recognition_models.face_recognition_model_location()
     )
     
     return detector, sp, face_rec
@@ -65,7 +65,7 @@ def get_trained_model():
     
     
 def train_classifier():
-    st.cache_resource.clean()
+    st.cache_resource.clear()
     model_data = get_trained_model()
     return bool(model_data)
 
@@ -100,5 +100,5 @@ def predict_attendance(class_image_np):
         resemblance_threshold = 0.6
         if best_match_score < resemblance_threshold:
             detected_student[predicted_id] = True
-    return detected_student, all_students, len(encoding)
+    return detected_student, all_students, len(encodings)
         
